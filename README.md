@@ -29,11 +29,14 @@ Remote-First Worldwide: **North America (EST/PST) · UK & Europe (GMT/CET) · UA
 
 ### Flagship Open-Source Releases
 - **[Ratan AI v2.2.0 Workbench](https://ratan-patel.github.io/ratan-ai.html)** — Browser & Android white-hat AI workbench (auto-failover + OWASP ASI03 secret redaction)
-- **[Operation Vajra v2.9.1](https://ratan-patel.github.io/vajra.html)** — Zero-dependency Python AI ethical hacking & Dark Web OSINT agent (48 tools, APK + ISO)
-- **[RatanSec Super Agent v2.5.1](https://ratan-patel.github.io/ratansec-superagent.html)** — 139-tool RoE-enforced Kali AI agent + HTML/SARIF reports + Built-In Free AI APK & ISO
-- **[RATAN Terminal Agent v2.6.1](https://github.com/Ratan-patel/Ratan-patel.github.io/releases/tag/ratan-agent-v2.6.1)** — Multi-provider terminal AI agent with Built-In Free AI APK & ISO
+- **[Operation Vajra v2.10.0 (source) / v2.9.1 (release)](https://ratan-patel.github.io/vajra.html)** — Zero-dependency Python AI ethical hacking & Dark Web OSINT agent (48 tools, APK + ISO)
+- **[RatanSec Super Agent v2.5.2 (source) / v2.5.1 (release)](https://ratan-patel.github.io/ratansec-superagent.html)** — 139-tool RoE-enforced Kali AI agent + HTML/SARIF reports + Built-In Free AI APK & ISO
+- **[RATAN Terminal Agent v2.7.0 (source) / v2.6.1 (release)](https://github.com/Ratan-patel/Ratan-patel.github.io/releases/tag/ratan-agent-v2.6.1)** — Multi-provider terminal AI agent with Built-In Free AI APK & ISO
 - **[RatanSec Security Lab v2.1.0](https://ratan-patel.github.io/lab/)** & **[All-In-One Suite ISO v2.8.0](https://ratan-patel.github.io/downloads.html)** — Offline WebCrypto Lab APK & mountable suite ISO
-- **[Ratan OS v1.4.1 / Live 7.3](https://ratan-patel.github.io/ratansec-os.html)** — Debian Live security OS (`ratan-audit --sarif` + `ratan-ai`)
+- **[Ratan OS v1.6.0 (source) / v1.4.1 (release) / Live 7.3](https://ratan-patel.github.io/ratansec-os.html)** — Debian Live security OS (`ratan-audit --sarif` + `ratan-ai`)
+
+- **[Agent Starter v2.7.0](https://github.com/Ratan-patel/agent-starter)** — Cloudflare Workers AI Agent (hardened SSRF, MCP 2026-07-28, PQC, OWASP ASI01–ASI10 & SARIF 2.1.0)
+- **[vmctl v2.6.0 (`ratan-os-vm`)](https://github.com/Ratan-patel/ratan-os-vm)** — QEMU/noVNC VM manager with `harden-check` score & HTTPS URL guards
 
 ### Credentials & Impact
 - **CEH v12** — EC-Council (`ECC92840`, valid Jul 2024 – Jul 2027)
