@@ -1,0 +1,99 @@
+name: README Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate README.md links and formatting
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          import sys
+          from urllib.parse import urlparse
+
+          root = Path(".").resolve()
+          readme = root / "README.md"
+          errors = []
+
+          if not readme.is_file():
+              print("ERROR: README.md does not exist", file=sys.stderr)
+              sys.exit(1)
+
+          text = readme.read_text(encoding="utf-8")
+          if not text.strip():
+              errors.append("README.md is empty")
+
+          lines = text.splitlines()
+
+          # Disallow insecure http:// links
+          for idx, line in enumerate(lines, start=1):
+              if "http://" in line.lower():
+                  errors.append(f"README.md:{idx}: insecure http:// link found")
+
+          # Disallow duplicate consecutive blank lines
+          blank_run = 0
+          for idx, line in enumerate(lines, start=1):
+              if line.strip() == "":
+                  blank_run += 1
+                  if blank_run >= 2:
+                      errors.append(f"README.md:{idx}: duplicate consecutive blank line")
+              else:
+                  blank_run = 0
+
+          # Disallow blank-line splits between adjacent unordered list items
+          for idx in range(1, len(lines) - 1):
+              if (
+                  lines[idx].strip() == ""
+                  and re.match(r"^\s*[-*]\s+", lines[idx - 1])
+                  and re.match(r"^\s*[-*]\s+", lines[idx + 1])
+              ):
+                  errors.append(f"README.md:{idx + 1}: blank line splits bullet list")
+
+          # Validate markdown links and image targets (including nested badge links)
+          link_re = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+          for idx, line in enumerate(lines, start=1):
+              for match in link_re.finditer(line):
+                  target = match.group(1)
+                  if target.startswith(("https://", "mailto:")):
+                      parsed = urlparse(target)
+                      if parsed.scheme == "https" and not parsed.netloc:
+                          errors.append(f"README.md:{idx}: invalid https URL: {target}")
+                      continue
+                  if target.startswith("http://"):
+                      continue  # already reported above
+                  if target.startswith("#"):
+                      continue
+                  if ":" in target.split("/", 1)[0]:
+                      errors.append(f"README.md:{idx}: disallowed URL scheme: {target}")
+                      continue
+                  rel_path = target.split("#", 1)[0].split("?", 1)[0]
+                  resolved = (root / rel_path).resolve()
+                  try:
+                      resolved.relative_to(root)
+                  except ValueError:
+                      errors.append(f"README.md:{idx}: relative link escapes repo: {target}")
+                      continue
+                  if not resolved.exists():
+                      errors.append(f"README.md:{idx}: broken relative link: {target}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"OK: README.md passed ({len(lines)} lines, {len(link_re.findall(text))} links checked)")
+          EOF
